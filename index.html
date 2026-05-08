@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFFIX - Toddler-Proof Your Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark-green: #1a3a2a;
+            --green: #2d5a3f;
+            --accent-green: #4a9e6f;
+            --light-green: #6bc48f;
+            --white: #f5f5f5;
+            --off-white: #e8e8e8;
+            --dark-bg: #0d1f15;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: relative;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--dark-green);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 4px;
+        }
+
+        .logo span {
+            color: var(--accent-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--black) 0%, var(--dark-green) 50%, var(--dark-bg) 100%);
+            position: relative;
+            padding: 6rem 3rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(74, 158, 111, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(45, 90, 63, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(74, 158, 111, 0.15);
+            border: 1px solid var(--accent-green);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--light-green);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent-green);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--off-white);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: var(--black);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--light-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--green);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-green);
+            background: rgba(74, 158, 111, 0.1);
+        }
+
+        /* Marquee Banner */
+        .marquee-banner {
+            background: var(--accent-green);
+            padding: 1rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-content span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--black);
+            margin: 0 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Main Content Layout with Sidebar */
+        .content-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Checklist */
+        .sidebar {
+            width: 320px;
+            background: linear-gradient(180deg, var(--dark-green) 0%, var(--dark-bg) 100%);
+            padding: 3rem 2rem;
+            height: auto;
+            overflow-y: auto;
+            border-right: 1px solid var(--green);
+        }
+
+        .sidebar-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--light-green);
+            letter-spacing: 1px;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background: rgba(26, 58, 42, 0.5);
+            border-radius: 12px;
+            border-left: 3px solid var(--accent-green);
+            transition: all 0.3s;
+        }
+
+        .checklist-item:hover {
+            background: rgba(74, 158, 111, 0.15);
+            transform: translateX(5px);
+        }
+
+        .checklist-item .checkbox {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border: 2px solid var(--accent-green);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 2px;
+        }
+
+        .checklist-item .checkbox.checked {
+            background: var(--accent-green);
+        }
+
+        .checklist-item .checkbox.checked::after {
+            content: '✓';
+            color: var(--black);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .checklist-item p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--off-white);
+        }
+
+        .checklist-item.final-item {
+            background: linear-gradient(135deg, var(--accent-green), var(--green));
+            border-left: none;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .checklist-item.final-item p {
+            color: var(--black);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .slogan-box {
+            margin-top: 2.5rem;
+            padding: 1.5rem;
+            background: var(--black);
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--accent-green);
+        }
+
+        .slogan-box .slogan {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            letter-spacing: 3px;
+        }
+
+        .slogan-box .subtext {
+            font-size: 0.85rem;
+            color: var(--off-white);
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 5rem 3rem;
+            background: var(--dark-bg);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(145deg, var(--dark-green), rgba(26, 58, 42, 0.3));
+            border-radius: 16px;
+            border: 1px solid var(--green);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--off-white);
+            line-height: 1.5;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(180deg, var(--black), var(--dark-bg));
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(74, 158, 111, 0.15);
+            border: 1px solid var(--green);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--light-green);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--off-white);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            background: linear-gradient(145deg, var(--dark-green), var(--dark-bg));
+            border-radius: 20px;
+            border: 1px solid var(--green);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-green), var(--light-green));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-green);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--off-white);
+            line-height: 1.6;
+        }
+
+        /* Problem/Solution Section */
+        .problem-solution {
+            padding: 6rem 3rem;
+            background: var(--dark-green);
+        }
+
+        .ps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ps-card {
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .ps-card.problem {
+            background: rgba(10, 10, 10, 0.6);
+            border: 1px solid rgba(255, 100, 100, 0.3);
+        }
+
+        .ps-card.solution {
+            background: rgba(74, 158, 111, 0.15);
+            border: 1px solid var(--accent-green);
+        }
+
+        .ps-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .ps-card.problem h3 {
+            color: #ff6b6b;
+        }
+
+        .ps-card.solution h3 {
+            color: var(--light-green);
+        }
+
+        .ps-list {
+            list-style: none;
+        }
+
+        .ps-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--off-white);
+        }
+
+        .ps-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 3rem;
+            background: var(--black);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            padding: 2.5rem;
+            background: linear-gradient(145deg, var(--dark-green), var(--dark-bg));
+            border-radius: 16px;
+            border: 1px solid var(--green);
+        }
+
+        .stars {
+            color: var(--accent-green);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--off-white);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .author-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .author-info p {
+            font-size: 0.8rem;
+            color: var(--off-white);
+            opacity: 0.7;
+        }
+
+        /* Product Showcase */
+        .product-showcase {
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, var(--dark-bg), var(--dark-green));
+            position: relative;
+        }
+
+        .product-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 100px,
+                rgba(74, 158, 111, 0.03) 100px,
+                rgba(74, 158, 111, 0.03) 101px
+            );
+        }
+
+        .showcase-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .showcase-visual {
+            background: linear-gradient(145deg, var(--dark-green), var(--black));
+            border-radius: 24px;
+            padding: 4rem;
+            border: 2px solid var(--green);
+            text-align: center;
+            position: relative;
+        }
+
+        .showcase-visual .product-placeholder {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            color: var(--accent-green);
+            letter-spacing: 8px;
+        }
+
+        .showcase-visual::after {
+            content: 'UNBREAKABLE';
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: var(--light-green);
+            background: var(--dark-green);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+        }
+
+        .showcase-details h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .showcase-details p {
+            font-size: 1.1rem;
+            color: var(--off-white);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .spec-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .spec-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--green);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .spec-list li span:first-child {
+            color: var(--off-white);
+            opacity: 0.7;
+        }
+
+        .spec-list li span:last-child {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 3rem;
+            background: var(--dark-bg);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(145deg, var(--dark-green), rgba(26, 58, 42, 0.3));
+            border: 1px solid var(--green);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: rgba(74, 158, 111, 0.1);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 2rem 1.5rem;
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            color: var(--off-white);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, var(--dark-green), var(--accent-green));
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: rgba(0, 0, 0, 0.7);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            background: var(--black);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            padding: 4rem 3rem 2rem;
+            border-top: 1px solid var(--dark-green);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--off-white);
+            opacity: 0.7;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent-green);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--off-white);
+            opacity: 0.7;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent-green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--dark-green);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom p {
+            color: var(--off-white);
+            opacity: 0.5;
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--dark-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-green);
+            color: var(--black);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--green);
+            }
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .showcase-grid,
+            .ps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .stats-section,
+            .features-section,
+            .problem-solution,
+            .testimonials,
+            .product-showcase,
+            .faq-section,
+            .cta-section {
+                padding: 4rem 1.5rem;
+            }
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .cta-section h2 {
+                font-size: 2.5rem;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav style="position: relative; top: auto;">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Built for Real Life with Kids</div>
+            <h1>Your Home.<br><span class="highlight">Toddler-Proofed.</span><br>Guaranteed.</h1>
+            <p>Meet AFFIX - the unbreakable solution that survives tantrums, throws, climbs, and everything in between. One product. Zero replacements.</p>
+            <div class="hero-buttons">
+                <a href="#order" class="btn-primary">Shop AFFIX Now</a>
+                <a href="#features" class="btn-secondary">See Why Parents Love Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="marquee-banner">
+        <div class="marquee-content">
+            <span>AFFIX IT</span>
+            <span>•</span>
+            <span>UNBREAKABLE DESIGN</span>
+            <span>•</span>
+            <span>TODDLER PROOF</span>
+            <span>•</span>
+            <span>PARENT APPROVED</span>
+            <span>•</span>
+            <span>AFFIX IT</span>
+            <span>•</span>
+            <span>BUILT TO LAST</span>
+            <span>•</span>
+            <span>ONE AND DONE</span>
+            <span>•</span>
+            <span>AFFIX IT</span>
+            <span>•</span>
+            <span>UNBREAKABLE DESIGN</span>
+            <span>•</span>
+            <span>TODDLER PROOF</span>
+            <span>•</span>
+            <span>PARENT APPROVED</span>
+            <span>•</span>
+            <span>AFFIX IT</span>
+            <span>•</span>
+            <span>BUILT TO LAST</span>
+            <span>•</span>
+            <span>ONE AND DONE</span>
+            <span>•</span>
+        </div>
+    </div>
+
+    <!-- Content with Sidebar -->
+    <div class="content-wrapper">
+        <!-- Sidebar Checklist -->
+        <aside class="sidebar">
+            <h3 class="sidebar-title">Is AFFIX Right For You?</h3>
+            <ul class="checklist">
+                <li class="checklist-item">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <p>Do you want to have a toddler-proof home?</p>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <p>Do you want to protect your kids?</p>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <p>Do you want to save money on useless products and have one product that does it all?</p>
+                </li>
+                <li class="checklist-item final-item">
+                    <div class="checkbox checked"></div>
+                    <p>Well AFFIX is the one for you!!</p>
+                </li>
+            </ul>
+            <div class="slogan-box">
+                <div class="slogan">AFFIX IT</div>
+                <p class="subtext">One product. Zero worries.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Families Protected</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Breaks Reported</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.9★</div>
+                    <div class="stat-label">Average Parent Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10yr</div>
+                    <div class="stat-label">Durability Guarantee</div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section class="features-section" id="features">
+                <div class="section-header">
+                    <div class="section-tag">Why AFFIX</div>
+                    <h2>Built Different. Built Better.</h2>
+                    <p>Designed by parents, engineered for survival. Every feature solves a real problem you face daily.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Unbreakable Core</h3>
+                        <p>Military-grade materials that withstand drops, throws, and the full force of a toddler meltdown. Seriously, try to break it.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Child-Safe Lock</h3>
+                        <p>Genius locking mechanism that adults can open in seconds but keeps curious little hands completely out.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💧</div>
+                        <h3>Spill & Stain Proof</h3>
+                        <p>Juice, milk, mystery liquids - wipe it clean in one pass. No stains, no odors, no stress.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>60-Second Install</h3>
+                        <p>No tools, no drilling, no handyman required. Stick it on and you're done. Perfect for renters too.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Sleek Design</h3>
+                        <p>Minimalist aesthetic that blends into your home decor. Safety gear that doesn't look like safety gear.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">♻️</div>
+                        <h3>Grows With Them</h3>
+                        <p>Adjustable and versatile - works for infants through age 8. One purchase, years of protection.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problem/Solution -->
+            <section class="problem-solution">
+                <div class="section-header">
+                    <div class="section-tag">The Reality</div>
+                    <h2>We Get It. We Lived It.</h2>
+                    <p>Created by exhausted parents who were done buying replacements.</p>
+                </div>
+                <div class="ps-grid">
+                    <div class="ps-card problem">
+                        <h3>✕ The Old Way</h3>
+                        <ul class="ps-list">
+                            <li>Buying cheap plastic that cracks in weeks</li>
+                            <li>Constant replacements draining your wallet</li>
+                            <li>Adhesive that fails after a month</li>
+                            <li>Bulky designs that ruin your home aesthetic</li>
+                            <li>Worrying if it's actually protecting your child</li>
+                            <li>Multiple products for different areas</li>
+                        </ul>
+                    </div>
+                    <div class="ps-card solution">
+                        <h3>✓ The AFFIX Way</h3>
+                        <ul class="ps-list">
+                            <li>Engineered to survive extreme toddler abuse</li>
+                            <li>One purchase lasts through multiple kids</li>
+                            <li>Industrial-strength bond that stays put</li>
+                            <li>Minimalist design parents actually want to show off</li>
+                            <li>Rigorously tested safety certifications</li>
+                            <li>One product. Every corner. Every cabinet. Done.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Showcase -->
+            <section class="product-showcase" id="product">
+                <div class="showcase-content">
+                    <div class="section-header">
+                        <div class="section-tag">The Product</div>
+                        <h2>Meet Your New Peace of Mind</h2>
+                    </div>
+                    <div class="showcase-grid">
+                        <div class="showcase-visual">
+                            <div class="product-placeholder">AFFIX</div>
+                        </div>
+                        <div class="showcase-details">
+                            <h3>The AFFIX Lock System</h3>
+                            <p>Our flagship product is the last childproofing purchase you'll ever make. Engineered from aerospace-grade composite with a patent-pending magnetic release system that your toddler will never figure out.</p>
+                            <ul class="spec-list">
+                                <li><span>Material</span><span>Aerospace Composite</span></li>
+                                <li><span>Weight Capacity</span><span>Up to 45 lbs</span></li>
+                                <li><span>Adhesive</span><span>3M VHB Industrial</span></li>
+                                <li><span>Waterproof</span><span>IPX7 Rated</span></li>
+                                <li><span>Warranty</span><span>10 Years</span></li>
+                                <li><span>Colors</span><span>Onyx, Sage, White</span></li>
+                            </ul>
+                            <a href="#order" class="btn-primary">Get AFFIX - $34.99</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="testimonials" id="reviews">
+                <div class="section-header">
+                    <div class="section-tag">Real Parents</div>
+                    <h2>Parents Are Obsessed</h2>
+                    <p>Join thousands of moms and dads who finally stopped worrying.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <blockquote>"My 2-year-old threw a chair at the cabinet. AFFIX didn't even flinch. I actually laughed out loud. Worth every penny."</blockquote>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JR</div>
+                            <div class="author-info">
+                                <h4>Jessica R.</h4>
+                                <p>Mom of 2 • Verified Buyer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <blockquote>"We went through 3 different brands before finding AFFIX. Should've just started here. Saved so much money and stress."</blockquote>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MT</div>
+                            <div class="author-info">
+                                <h4>Marcus T.</h4>
+                                <p>Dad of 1 • Verified Buyer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <blockquote>"The design is so clean my guests don't even notice them. Meanwhile my twins are completely locked out of everything. Genius."</blockquote>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SK</div>
+                            <div class="author-info">
+                                <h4>Sarah K.</h4>
+                                <p>Mom of Twins • Verified Buyer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="faq-section" id="faq">
+                <div class="section-header">
+                    <div class="section-tag">Questions?</div>
+                    <h2>Parents Ask, We Answer</h2>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item active">
+                        <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">Can it really survive a toddler?</div>
+                        <div class="faq-answer">
+                            <p>Absolutely. We tested AFFIX with actual toddlers (yes, really). Drops, pulls, throws, climbs - it passed every test with flying colors. Our 10-year warranty backs this up.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">Will it damage my cabinets or furniture?</div>
+                        <div class="faq-answer">
+                            <p>Nope. Our 3M VHB adhesive is strong enough to hold but removes cleanly without residue or damage. Perfect for rentals and your forever home.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">How many do I need for my home?</div>
+                        <div class="faq-answer">
+                            <p>Most parents start with our 12-pack for kitchens and bathrooms. Our Home Kit (20-pack) covers most average homes. We'll help you figure it out at checkout.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">Is it safe if my child tries to chew on it?</div>
+                        <div class="faq-answer">
+                            <p>100%. AFFIX is made from BPA-free, non-toxic materials with no small parts. It's been tested and certified to exceed all child safety standards.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">What if I'm not satisfied?</div>
+                        <div class="faq-answer">
+                            <p>We offer a 60-day no-questions-asked return policy. But honestly? Nobody's returned one yet. We're pretty confident you'll love it.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="cta-section" id="order">
+                <h2>AFFIX It.</h2>
+                <p>Stop replacing. Start protecting. Your future self (and your wallet) will thank you.</p>
+                <a href="#" class="cta-btn">Order AFFIX Today →</a>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">AFF<span>IX</span></div>
+                <p>Built for parents who refuse to compromise on safety, style, or their sanity. AFFIX it and forget it.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">Starter Pack</a></li>
+                    <li><a href="#">Home Kit</a></li>
+                    <li><a href="#">Refill Adhesive</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Installation Guide</a></li>
+                    <li><a href="#">Safety Certifications</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AFFIX. All rights reserved. AFFIX it.</p>
+            <div class="social-links">
+                <a href="#">IG</a>
+                <a href="#">TT</a>
+                <a href="#">FB</a>
+                <a href="#">YT</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
